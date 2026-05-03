@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Fake News Detector</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="popup-shell">
+      <header>
+        <h1>AI Fake News Detector</h1>
+        <p>Live classification for the current page.</p>
+      </header>
+
+      <section class="result-card" id="resultCard">
+        <div class="result-row">
+          <span>Label</span>
+          <strong id="resultLabel">–</strong>
+        </div>
+        <div class="result-row">
+          <span>Confidence</span>
+          <strong id="resultConfidence">–</strong>
+        </div>
+        <div class="result-message" id="resultMessage">Open a news page and the detector will analyze text automatically.</div>
+      </section>
+
+      <button id="refreshButton" type="button">Refresh page analysis</button>
+      <div class="footer-note">Backend: <code>http://localhost:8000/predict</code></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

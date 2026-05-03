@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f7f8fb;
+  color: #111827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+}
+
+.popup-shell {
+  width: 320px;
+  padding: 18px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.result-card {
+  border-radius: 16px;
+  background: white;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-row span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.result-row strong {
+  font-size: 16px;
+}
+
+.result-message {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+button {
+  margin-top: 16px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+.footer-note {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.footer-note code {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  font-size: 11px;
+  color: #111827;
+}
