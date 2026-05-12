@@ -22,6 +22,12 @@ A complete Chrome Extension and Python backend system for real-time fake news de
   - `train.py` - Train TF-IDF + Logistic Regression and save artifacts
   - `/artifacts` - Serialized model and vectorizer output files
 
+- `/data`
+  - `README.md` - Instructions for adding a real CSV dataset
+  - `news_dataset.csv` - Indonesian Mafindo 2024 dataset
+  - `global_train.tsv`, `global_validation.tsv`, `global_test.tsv` - English/global dataset splits
+  - `Fake.csv` and `True.csv` - Optional Kaggle ISOT-style dataset files
+
 - `/scripts`
   - `train_model.ps1` - Train model helper script
   - `run_backend.ps1` - Start backend helper script
@@ -32,7 +38,7 @@ A complete Chrome Extension and Python backend system for real-time fake news de
 
 1. Open PowerShell in the project root:
    ```powershell
-   cd "C:\Users\GAL'EN\ai-fake-news-detector"
+   cd "C:\Users\SISWA\Ai-Fake-News-Detector"
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    pip install -r backend\requirements.txt
@@ -40,8 +46,35 @@ A complete Chrome Extension and Python backend system for real-time fake news de
 
 2. Train the model once:
    ```powershell
-   python model\train.py
+   python -m model.train
    ```
+
+### Train with real datasets
+
+Put real datasets in the `/data` folder before training. The trainer loads and merges all supported `.csv` and `.tsv` files in that folder.
+
+Supported options:
+
+- Single CSV: `data/news_dataset.csv`
+  - Recommended columns: `title`, `text`, `label`
+  - Accepted fake labels: `fake`, `false`, `0`, `hoax`, `palsu`
+  - Accepted true labels: `real`, `true`, `1`, `valid`, `benar`
+- TSV/CSV global dataset splits:
+  - Recommended columns: `title`, `text`, `label`
+  - `label = 0` is trained as `HOAX`
+  - `label = 1` is trained as `VALID`
+- Kaggle ISOT style:
+  - `data/Fake.csv`
+  - `data/True.csv`
+  - Fake rows are trained as `HOAX`
+  - True rows are trained as `VALID`
+- Custom CSV path:
+  ```powershell
+  $env:DATASET_PATH="C:\path\to\dataset.csv"
+  .\.venv\Scripts\python.exe -m model.train
+  ```
+
+After retraining, restart the backend so it loads the new model.
 
 ### 2. Run the backend API
 

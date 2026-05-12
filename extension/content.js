@@ -68,20 +68,23 @@ function createBadge() {
   badge.style.top = "16px";
   badge.style.right = "16px";
   badge.style.zIndex = "999999";
-  badge.style.padding = "10px 14px";
-  badge.style.borderRadius = "999px";
-  badge.style.color = "#111";
+  badge.style.padding = "11px 13px";
+  badge.style.borderRadius = "8px";
+  badge.style.color = "#0f172a";
   badge.style.fontFamily = "Segoe UI, Arial, sans-serif";
   badge.style.fontSize = "13px";
-  badge.style.fontWeight = "700";
-  badge.style.boxShadow = "0 12px 40px rgba(0,0,0,0.18)";
-  badge.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+  badge.style.fontWeight = "750";
+  badge.style.boxShadow = "0 16px 40px rgba(15,23,42,0.20)";
+  badge.style.transition = "transform 0.25s ease, opacity 0.25s ease, background 0.2s ease";
   badge.style.opacity = "0";
   badge.style.transform = "translateY(-20px)";
-  badge.style.maxWidth = "220px";
+  badge.style.minWidth = "150px";
+  badge.style.maxWidth = "240px";
   badge.style.lineHeight = "1.4";
   badge.style.whiteSpace = "pre-wrap";
   badge.style.pointerEvents = "none";
+  badge.style.border = "1px solid rgba(255,255,255,0.72)";
+  badge.style.backdropFilter = "blur(12px)";
   document.body.appendChild(badge);
 
   requestAnimationFrame(() => {
@@ -94,12 +97,12 @@ function createBadge() {
 
 function renderBadge(label, confidence, color, subtitle = "") {
   const badge = createBadge();
-  badge.textContent = `${label}${confidence != null ? ` · ${Math.round(confidence * 100)}%` : ""}`;
+  badge.textContent = `${label}${confidence != null ? `\n${Math.round(confidence * 100)}% confidence` : ""}`;
   if (subtitle) {
     badge.textContent += `\n${subtitle}`;
   }
   badge.style.background = color;
-  badge.style.color = label === "HOAX" ? "#111" : "#111";
+  badge.style.color = "#0f172a";
 }
 
 function handlePredictionResult(response) {
@@ -114,9 +117,9 @@ function handlePredictionResult(response) {
   }
 
   const { label, confidence } = response;
-  let color = "#f8d44c";
-  if (label === "VALID") color = "#4bb543";
-  if (label === "HOAX") color = "#d9534f";
+  let color = "linear-gradient(135deg, #fef3c7, #fde68a)";
+  if (label === "VALID") color = "linear-gradient(135deg, #dcfce7, #86efac)";
+  if (label === "HOAX") color = "linear-gradient(135deg, #fee2e2, #fca5a5)";
   renderBadge(label, confidence, color, "AI Fake News Detector");
   lastPrediction = response;
 }
@@ -125,13 +128,19 @@ function sendPageTextForPrediction() {
   const text = extractVisibleText(document.body);
   if (!text || text.length < MIN_TEXT_LENGTH) {
     renderBadge("NO DATA", null, "#6c757d", "Waiting for page text");
-    return;
+    return Promise.resolve({
+      success: false,
+      error: "Not enough visible article text found on this page."
+    });
   }
 
   renderBadge("LOADING", null, "#adb5bd", "Analyzing content...");
 
-  chrome.runtime.sendMessage({ type: "TEXT_FOR_PREDICTION", text }, (response) => {
-    handlePredictionResult(response);
+  return new Promise((resolve) => {
+    chrome.runtime.sendMessage({ type: "TEXT_FOR_PREDICTION", text }, (response) => {
+      handlePredictionResult(response);
+      resolve(response);
+    });
   });
 }
 
@@ -154,8 +163,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "REFRESH_EXTRACTION") {
-    schedulePrediction();
-    sendResponse({ refreshed: true });
+    sendPageTextForPrediction().then((result) => {
+      sendResponse({ refreshed: true, result });
+    });
     return true;
   }
   return false;

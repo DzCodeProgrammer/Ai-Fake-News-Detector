@@ -7,27 +7,45 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="popup-shell">
-      <header>
-        <h1>AI Fake News Detector</h1>
-        <p>Live classification for the current page.</p>
+    <main class="popup-shell">
+      <header class="app-header">
+        <div class="brand-mark">AI</div>
+        <div>
+          <h1>Fake News Detector</h1>
+          <p id="pageState">Current page scan</p>
+        </div>
       </header>
 
-      <section class="result-card" id="resultCard">
-        <div class="result-row">
-          <span>Label</span>
-          <strong id="resultLabel">–</strong>
+      <section class="verdict-card state-idle" id="resultCard">
+        <div class="verdict-topline">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Waiting</span>
         </div>
-        <div class="result-row">
-          <span>Confidence</span>
-          <strong id="resultConfidence">–</strong>
+
+        <strong class="verdict-label" id="resultLabel">No scan yet</strong>
+        <p class="verdict-message" id="resultMessage">Open a news article, then refresh the analysis.</p>
+
+        <div class="confidence-panel">
+          <div class="confidence-row">
+            <span>Confidence</span>
+            <strong id="resultConfidence">-</strong>
+          </div>
+          <div class="confidence-track" aria-hidden="true">
+            <div class="confidence-fill" id="confidenceFill"></div>
+          </div>
         </div>
-        <div class="result-message" id="resultMessage">Open a news page and the detector will analyze text automatically.</div>
       </section>
 
-      <button id="refreshButton" type="button">Refresh page analysis</button>
-      <div class="footer-note">Backend: <code>http://localhost:8000/predict</code></div>
-    </div>
+      <button class="refresh-button" id="refreshButton" type="button">
+        <span class="button-icon" aria-hidden="true">R</span>
+        <span>Refresh analysis</span>
+      </button>
+
+      <footer class="footer-note">
+        <span>Backend</span>
+        <code>localhost:8000</code>
+      </footer>
+    </main>
     <script src="popup.js"></script>
   </body>
 </html>

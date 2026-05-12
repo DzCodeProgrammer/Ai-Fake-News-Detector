@@ -2,5 +2,9 @@
 __pycache__/
 *.pyc
 model/artifacts/
+data/*.csv
+data/*.tsv
+data/*.zip
+ai-fake-news-detector-chrome-store.zip
 .env
 .DS_Store

@@ -32,4 +32,4 @@ class ModelPredictor:
         probabilities = self.model.predict_proba(features)[0]
         best_index = int(probabilities.argmax())
         label = self.model.classes_[best_index]
-        return label, float(probabilities[best_index])
+        return str(label), float(probabilities[best_index])

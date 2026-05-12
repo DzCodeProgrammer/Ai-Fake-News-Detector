@@ -55,7 +55,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message?.type === "GET_LATEST_RESULT") {
-    const tabId = sender.tab?.id;
+    const tabId = message.tabId ?? sender.tab?.id;
     if (tabId != null && latestResultByTab[tabId]) {
       sendResponse({ result: latestResultByTab[tabId] });
       return;

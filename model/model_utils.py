@@ -1,5 +1,10 @@
 import re
 
+try:
+    from ftfy import fix_text
+except ImportError:
+    fix_text = None
+
 STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "because", "been", "before", "but", "by", "for",
     "from", "has", "have", "he", "in", "is", "it", "its", "of", "on", "or", "that", "the", "this",
@@ -11,6 +16,8 @@ STOP_WORDS = {
 
 def clean_text(text: str) -> str:
     text = text or ""
+    if fix_text:
+        text = fix_text(text)
     text = text.lower()
     text = re.sub(r"https?://\S+", " ", text)
     text = re.sub(r"[^a-z0-9\s]", " ", text)
